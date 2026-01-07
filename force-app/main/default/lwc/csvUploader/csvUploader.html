@@ -1,0 +1,84 @@
+<template>
+    <lightning-card title="Get Off Spreadsheets - CSV Upload" icon-name="custom:custom14">
+        <div class="slds-p-around_medium">
+            <!-- Upload Instructions -->
+            <div class="slds-m-bottom_medium">
+                <p class="slds-text-heading_small slds-m-bottom_small">
+                    Upload your CSV to automatically create Accounts, Contracts, and Orders
+                </p>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    Drop your CSV file below or click to browse. Watch your spreadsheet data transform into a relational database!
+                </p>
+            </div>
+
+            <!-- Drag and Drop Zone -->
+            <div class="upload-zone slds-box slds-theme_shade slds-p-around_large slds-text-align_center"
+                 ondrop={handleDrop}
+                 ondragover={handleDragOver}
+                 ondragenter={handleDragEnter}
+                 ondragleave={handleDragLeave}>
+
+                <lightning-icon icon-name="utility:upload" alternative-text="Upload" size="large"
+                               class="slds-m-bottom_small"></lightning-icon>
+
+                <p class="slds-text-heading_medium slds-m-bottom_small">
+                    Drag & Drop CSV File Here
+                </p>
+
+                <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">
+                    or
+                </p>
+
+                <lightning-file-upload
+                    label=""
+                    name="csvUpload"
+                    accept=".csv"
+                    onuploadfinished={handleUploadFinished}>
+                </lightning-file-upload>
+            </div>
+
+            <!-- File Info -->
+            <template if:true={fileName}>
+                <div class="slds-m-top_medium">
+                    <div class="slds-notify slds-notify_toast slds-theme_info" role="status">
+                        <span class="slds-assistive-text">Info</span>
+                        <div class="slds-notify__content">
+                            <h2 class="slds-text-heading_small">
+                                <lightning-icon icon-name="utility:file" alternative-text="File" size="x-small"
+                                              class="slds-m-right_x-small"></lightning-icon>
+                                {fileName}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium">
+                    <lightning-spinner alternative-text="Processing CSV..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Success Message -->
+            <template if:true={successMessage}>
+                <div class="slds-m-top_medium">
+                    <div class="slds-notify slds-notify_alert slds-theme_success" role="alert">
+                        <span class="slds-assistive-text">Success</span>
+                        <h2 class="slds-text-heading_small">{successMessage}</h2>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Error Message -->
+            <template if:true={errorMessage}>
+                <div class="slds-m-top_medium">
+                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2 class="slds-text-heading_small">{errorMessage}</h2>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

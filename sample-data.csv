@@ -1,0 +1,7 @@
+Account Name,Billing Street,Billing City,Billing State,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Quantity__c,Cooler__c
+FreshBrew Coffee Co,123 Main Street,Seattle,WA,98101,Active,2024-01-15,12,CNT-2024-001,85,S1
+FreshBrew Coffee Co,123 Main Street,Seattle,WA,98101,Active,2024-01-15,12,CNT-2024-001,92,S2
+FreshBrew Coffee Co,123 Main Street,Seattle,WA,98101,Active,2024-01-15,12,CNT-2024-001,78,S3
+FreshBrew Coffee Co,123 Main Street,Seattle,WA,98101,Active,2024-01-15,12,CNT-2024-001,245,L1
+FreshBrew Coffee Co,123 Main Street,Seattle,WA,98101,Active,2024-01-15,12,CNT-2024-001,312,L2
+FreshBrew Coffee Co,123 Main Street,Seattle,WA,98101,Active,2024-01-15,12,CNT-2024-001,198,L3
