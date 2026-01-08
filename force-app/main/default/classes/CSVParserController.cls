@@ -36,6 +36,7 @@ public with sharing class CSVParserController {
                 String billingStreet = values[headerMap.get('Billing Street')].trim();
                 String billingCity = values[headerMap.get('Billing City')].trim();
                 String billingState = values[headerMap.get('Billing State')].trim();
+                String billingCountry = values[headerMap.get('Billing Country')].trim();
                 String billingZip = values[headerMap.get('Billing Zip')].trim();
                 String contractStartDateStr = values[headerMap.get('Contract Start Date')].trim();
                 String contractTerm = values[headerMap.get('Contract Term')].trim();
@@ -50,6 +51,7 @@ public with sharing class CSVParserController {
                     acc.BillingStreet = billingStreet;
                     acc.BillingCity = billingCity;
                     acc.BillingState = billingState;
+                    acc.BillingCountry = billingCountry;
                     acc.BillingPostalCode = billingZip;
                     accountsToUpsert.put(accountName, acc);
                 }
