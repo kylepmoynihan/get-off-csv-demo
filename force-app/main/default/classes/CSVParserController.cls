@@ -41,8 +41,8 @@ public with sharing class CSVParserController {
                 String contractStartDateStr = values[headerMap.get('Contract Start Date')].trim();
                 String contractTerm = values[headerMap.get('Contract Term')].trim();
                 String contractNumber = values[headerMap.get('Contract Number')].trim();
-                String quantity = values[headerMap.get('Quantity__c')].trim();
-                String coolerName = values[headerMap.get('Cooler__c')].trim();
+                String quantity = values[headerMap.get('Quantity')].trim();
+                String coolerName = values[headerMap.get('Cooler')].trim();
 
                 // Create or update Account (one per unique account name)
                 if (!accountsToUpsert.containsKey(accountName)) {
@@ -102,8 +102,9 @@ public with sharing class CSVParserController {
                 String accountName = values[headerMap.get('Account Name')].trim();
                 String contractStartDateStr = values[headerMap.get('Contract Start Date')].trim();
                 String contractNumber = values[headerMap.get('Contract Number')].trim();
-                String quantity = values[headerMap.get('Quantity__c')].trim();
-                String coolerName = values[headerMap.get('Cooler__c')].trim();
+                String orderAmount = values[headerMap.get('Amount')].trim();
+                String quantity = values[headerMap.get('Quantity')].trim();
+                String coolerName = values[headerMap.get('Cooler')].trim();
 
                 Order ord = new Order();
                 ord.AccountId = accountsToUpsert.get(accountName).Id;
@@ -112,6 +113,7 @@ public with sharing class CSVParserController {
                 ord.Status = 'Draft'; // Standard Order status
                 ord.Quantity__c = quantity;
                 ord.Cooler__c = coolerMap.get(coolerName);
+                ord.Amount__c = Decimal.valueOf(orderAmount);
 
                 ordersToInsert.add(ord);
             }

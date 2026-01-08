@@ -1,7 +1,7 @@
-Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Quantity__c,Cooler__c
-FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,85,S1
-FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,92,S2
-FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,78,S3
-FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,245,L1
-FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,312,L2
-FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,198,L3
+Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Amount,Quantity,Cooler
+Mountain Peak Coffee,456 Alpine Drive,Denver,Colorado,United States,80202,Draft,2024-02-01,12,CNT-2024-102,4750.00,95,S1
+Coastal Brew House,789 Ocean Boulevard,San Diego,California,United States,92101,Draft,2024-01-20,12,CNT-2024-103,4400.00,88,S2
+Urban Grind Co,321 Downtown Avenue,Austin,Texas,United States,73301,Draft,2024-03-15,12,CNT-2024-104,3600.00,72,S3
+Sunrise Coffee Shop,555 Main Plaza,Miami,Florida,United States,33101,Draft,2024-02-10,12,CNT-2024-105,14250.00,285,L1
+Northern Beans Cafe,888 Lakeshore Road,Minneapolis,Minnesota,United States,55401,Draft,2024-01-25,12,CNT-2024-106,21000.00,420,L2
+Pacific Roasters,234 Harbor Street,Portland,Oregon,United States,97201,Draft,2024-03-05,12,CNT-2024-107,15750.00,315,L3

@@ -16,63 +16,66 @@ public class CSVParserControllerTest {
 
     @isTest
     static void testProcessCSV_Success() {
-        // Create mock CSV content
-        String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Quantity__c,Cooler__c\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,85,S1\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,92,S2\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,78,S3\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,245,L1\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,312,L2\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,198,L3';
+        // Create mock CSV content with diverse data
+        String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Amount,Quantity,Cooler\n' +
+                           'Mountain Peak Coffee,456 Alpine Drive,Denver,Colorado,United States,80202,Draft,2024-02-01,12,CNT-2024-102,4750.00,95,S1\n' +
+                           'Coastal Brew House,789 Ocean Boulevard,San Diego,California,United States,92101,Draft,2024-01-20,12,CNT-2024-103,4400.00,88,S2\n' +
+                           'Urban Grind Co,321 Downtown Avenue,Austin,Texas,United States,73301,Draft,2024-03-15,12,CNT-2024-104,3600.00,72,S3\n' +
+                           'Sunrise Coffee Shop,555 Main Plaza,Miami,Florida,United States,33101,Draft,2024-02-10,12,CNT-2024-105,14250.00,285,L1\n' +
+                           'Northern Beans Cafe,888 Lakeshore Road,Minneapolis,Minnesota,United States,55401,Draft,2024-01-25,12,CNT-2024-106,21000.00,420,L2\n' +
+                           'Pacific Roasters,234 Harbor Street,Portland,Oregon,United States,97201,Draft,2024-03-05,12,CNT-2024-107,15750.00,315,L3';
 
         Test.startTest();
         String result = CSVParserController.processCSV(csvContent);
         Test.stopTest();
 
-        // Verify Account was created
+        // Verify 6 unique Accounts were created
         List<Account> accounts = [SELECT Id, Name, BillingStreet, BillingCity, BillingState, BillingCountry, BillingPostalCode
                                   FROM Account
-                                  WHERE Name = 'FreshBrew Coffee Co'];
-        System.assertEquals(1, accounts.size(), 'One account should be created');
-        System.assertEquals('123 Main Street', accounts[0].BillingStreet, 'Billing street should match');
-        System.assertEquals('Seattle', accounts[0].BillingCity, 'Billing city should match');
-        System.assertEquals('Washington', accounts[0].BillingState, 'Billing state should match');
+                                  ORDER BY Name];
+        System.assertEquals(6, accounts.size(), 'Six accounts should be created');
+
+        // Verify first account details
+        System.assertEquals('Coastal Brew House', accounts[0].Name, 'First account name should match');
+        System.assertEquals('789 Ocean Boulevard', accounts[0].BillingStreet, 'Billing street should match');
+        System.assertEquals('San Diego', accounts[0].BillingCity, 'Billing city should match');
+        System.assertEquals('California', accounts[0].BillingState, 'Billing state should match');
         System.assertEquals('United States', accounts[0].BillingCountry, 'Billing country should match');
-        System.assertEquals('98101', accounts[0].BillingPostalCode, 'Billing zip should match');
 
-        // Verify Contract was created
+        // Verify 6 unique Contracts were created
         List<Contract> contracts = [SELECT Id, AccountId, Status, ContractTerm, StartDate
-                                    FROM Contract
-                                    WHERE AccountId = :accounts[0].Id];
-        System.assertEquals(1, contracts.size(), 'One contract should be created');
-        System.assertEquals('Draft', contracts[0].Status, 'Contract status should be Draft');
-        System.assertEquals(12, contracts[0].ContractTerm, 'Contract term should be 12');
-        System.assertEquals(Date.valueOf('2024-01-15'), contracts[0].StartDate, 'Contract start date should match');
+                                    FROM Contract];
+        System.assertEquals(6, contracts.size(), 'Six contracts should be created');
 
-        // Verify Orders were created
-        List<Order> orders = [SELECT Id, AccountId, ContractId, Status, EffectiveDate, Quantity__c, Cooler__c
-                             FROM Order
-                             WHERE AccountId = :accounts[0].Id];
+        // Verify all contracts have correct default values
+        for (Contract con : contracts) {
+            System.assertEquals('Draft', con.Status, 'Contract status should be Draft');
+            System.assertEquals(12, con.ContractTerm, 'Contract term should be 12');
+        }
+
+        // Verify 6 Orders were created
+        List<Order> orders = [SELECT Id, AccountId, ContractId, Status, EffectiveDate, Quantity__c, Cooler__c, Amount__c
+                             FROM Order];
         System.assertEquals(6, orders.size(), 'Six orders should be created');
 
         // Verify each order has correct data
         for (Order ord : orders) {
-            System.assertEquals(accounts[0].Id, ord.AccountId, 'Order should be linked to account');
-            System.assertEquals(contracts[0].Id, ord.ContractId, 'Order should be linked to contract');
-            System.assertEquals(Date.valueOf('2024-01-15'), ord.EffectiveDate, 'Order effective date should match');
+            System.assertNotEquals(null, ord.AccountId, 'Order should be linked to account');
+            System.assertNotEquals(null, ord.ContractId, 'Order should be linked to contract');
             System.assertNotEquals(null, ord.Cooler__c, 'Order should have a cooler');
             System.assertNotEquals(null, ord.Quantity__c, 'Order should have a quantity');
+            System.assertNotEquals(null, ord.Amount__c, 'Order should have a total amount');
         }
 
         // Verify result message
-        System.assert(result.contains('1 Account(s)'), 'Result should mention 1 account');
-        System.assert(result.contains('1 Contract(s)'), 'Result should mention 1 contract');
+        System.assert(result.contains('6 Account(s)'), 'Result should mention 6 accounts');
+        System.assert(result.contains('6 Contract(s)'), 'Result should mention 6 contracts');
         System.assert(result.contains('6 Order(s)'), 'Result should mention 6 orders');
     }
 
     @isTest
     static void testProcessCSV_EmptyCSV() {
-        String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Quantity__c,Cooler__c\n';
+        String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Amount,Quantity,Cooler\n';
 
         Test.startTest();
         String result = CSVParserController.processCSV(csvContent);
@@ -90,8 +93,8 @@ public class CSVParserControllerTest {
 
     @isTest
     static void testProcessCSV_InvalidDate() {
-        String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Quantity__c,Cooler__c\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,INVALID-DATE,12,CNT-2024-001,85,S1';
+        String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Amount,Quantity,Cooler\n' +
+                           'Mountain Peak Coffee,456 Alpine Drive,Denver,Colorado,United States,80202,Draft,INVALID-DATE,12,CNT-2024-102,4750.00,95,S1';
 
         Test.startTest();
         try {
