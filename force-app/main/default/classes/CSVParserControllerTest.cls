@@ -18,12 +18,12 @@ public class CSVParserControllerTest {
     static void testProcessCSV_Success() {
         // Create mock CSV content
         String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Quantity__c,Cooler__c\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,WA,United States,98101,Active,2024-01-15,12,CNT-2024-001,85,S1\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,WA,United States,98101,Active,2024-01-15,12,CNT-2024-001,92,S2\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,WA,United States,98101,Active,2024-01-15,12,CNT-2024-001,78,S3\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,WA,United States,98101,Active,2024-01-15,12,CNT-2024-001,245,L1\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,WA,United States,98101,Active,2024-01-15,12,CNT-2024-001,312,L2\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,WA,United States,98101,Active,2024-01-15,12,CNT-2024-001,198,L3';
+                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,85,S1\n' +
+                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,92,S2\n' +
+                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,78,S3\n' +
+                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,245,L1\n' +
+                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,312,L2\n' +
+                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,2024-01-15,12,CNT-2024-001,198,L3';
 
         Test.startTest();
         String result = CSVParserController.processCSV(csvContent);
@@ -36,7 +36,7 @@ public class CSVParserControllerTest {
         System.assertEquals(1, accounts.size(), 'One account should be created');
         System.assertEquals('123 Main Street', accounts[0].BillingStreet, 'Billing street should match');
         System.assertEquals('Seattle', accounts[0].BillingCity, 'Billing city should match');
-        System.assertEquals('WA', accounts[0].BillingState, 'Billing state should match');
+        System.assertEquals('Washington', accounts[0].BillingState, 'Billing state should match');
         System.assertEquals('United States', accounts[0].BillingCountry, 'Billing country should match');
         System.assertEquals('98101', accounts[0].BillingPostalCode, 'Billing zip should match');
 
@@ -91,7 +91,7 @@ public class CSVParserControllerTest {
     @isTest
     static void testProcessCSV_InvalidDate() {
         String csvContent = 'Account Name,Billing Street,Billing City,Billing State,Billing Country,Billing Zip,Status,Contract Start Date,Contract Term,Contract Number,Quantity__c,Cooler__c\n' +
-                           'FreshBrew Coffee Co,123 Main Street,Seattle,WA,United States,98101,Active,INVALID-DATE,12,CNT-2024-001,85,S1';
+                           'FreshBrew Coffee Co,123 Main Street,Seattle,Washington,United States,98101,Active,INVALID-DATE,12,CNT-2024-001,85,S1';
 
         Test.startTest();
         try {
