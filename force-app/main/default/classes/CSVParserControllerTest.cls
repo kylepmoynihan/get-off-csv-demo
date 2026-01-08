@@ -45,7 +45,7 @@ public class CSVParserControllerTest {
                                     FROM Contract
                                     WHERE AccountId = :accounts[0].Id];
         System.assertEquals(1, contracts.size(), 'One contract should be created');
-        System.assertEquals('Activated', contracts[0].Status, 'Contract status should be Activated');
+        System.assertEquals('Draft', contracts[0].Status, 'Contract status should be Draft');
         System.assertEquals(12, contracts[0].ContractTerm, 'Contract term should be 12');
         System.assertEquals(Date.valueOf('2024-01-15'), contracts[0].StartDate, 'Contract start date should match');
 

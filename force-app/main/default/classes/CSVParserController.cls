@@ -61,7 +61,7 @@ public with sharing class CSVParserController {
                     Contract con = new Contract();
                     con.ContractTerm = Integer.valueOf(contractTerm);
                     con.StartDate = Date.valueOf(contractStartDateStr);
-                    con.Status = 'Activated'; // Map 'Active' from CSV to 'Activated' for Contract
+                    con.Status = 'Draft'; // Map 'Active' from CSV to 'Draft' for Contract
                     contractsToUpsert.put(contractNumber, con);
                 }
             }
